@@ -37,4 +37,18 @@ La 21 ne pourra pas compiler car antérieure à la version 25, au contraire de l
 
 ### 4 — L'artifact
 
-8.
+9.
+
+```bash
+{"version":"0.1.0-SNAPSHOT"}
+```
+10.
+
+```yaml
+      - if: matrix.java == '25'
+        uses: actions/upload-artifact@v7
+        with:
+          name: demo-cicd-jar
+          path: target/demo-cicd-*.ja
+```
+
