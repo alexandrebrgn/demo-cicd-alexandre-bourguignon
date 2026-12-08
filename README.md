@@ -1,3 +1,4 @@
+![img.png](journal-img/img3.png)
 
 # demo-cicd — projet de départ du module CI/CD
 
