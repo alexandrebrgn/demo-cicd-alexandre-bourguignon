@@ -52,13 +52,16 @@ La 21 ne pourra pas compiler car antérieure à la version 25, au contraire de l
           path: target/demo-cicd-*.ja
 ```
 
+*Je change le run anciennement `- run: mvn -B verify` en `- run: ./mvnw --strict-checksums verify` car le job me donné un état validé alors que non en fait ça devrait pas voila quoi*
+
 ```bash
-couleur du job : vert
+couleur du job : rouge
 build (25)
 No files were found with the provided path: target/demo-cicd-*.ja. No artifacts will be uploaded.
 ```
 
-![img.png](journal-img/img2.png)
+![img2.png](journal-img/img2.png)
 
 ### 5 — Le badge
+
 

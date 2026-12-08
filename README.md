@@ -1,3 +1,4 @@
+
 # demo-cicd — projet de départ du module CI/CD
 
 Service Java minimal : il sert à faire tourner une chaîne d'intégration, pas à impressionner. Vous
