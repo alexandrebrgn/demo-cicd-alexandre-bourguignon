@@ -52,3 +52,13 @@ La 21 ne pourra pas compiler car antérieure à la version 25, au contraire de l
           path: target/demo-cicd-*.ja
 ```
 
+```bash
+couleur du job : vert
+build (25)
+No files were found with the provided path: target/demo-cicd-*.ja. No artifacts will be uploaded.
+```
+
+![img.png](journal-img/img2.png)
+
+### 5 — Le badge
+
