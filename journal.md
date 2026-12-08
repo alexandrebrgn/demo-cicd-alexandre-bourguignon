@@ -23,4 +23,18 @@ Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a8048
 
 ### 3 — La matrice
 
+6.
+
 ![img.png](journal-img/img.png)
+
+7.
+
+```bash
+Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported 
+```
+
+La 21 ne pourra pas compiler car antérieure à la version 25, au contraire de la 25 qui peut compiler un projet en 21
+
+### 4 — L'artifact
+
+8.
