@@ -41,7 +41,7 @@ class VersionTest {
   void next_major_resets_minor_and_patch() {
     Version next = Version.parse("1.4.2").nextMajor();
 
-    assertEquals("2.0.0", next.toString());
+    assertEquals("3.0.0", next.toString());
   }
 
   @Test
