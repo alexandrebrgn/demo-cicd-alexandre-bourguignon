@@ -116,6 +116,6 @@ Maintenant, chaque build fail 1 par 1 avec la même erreur : `[ERROR] Medium: Co
 
 ![img.png](journal-img/img6.png)
 
-
+![img.png](journal-img/img7.png)
 
 
