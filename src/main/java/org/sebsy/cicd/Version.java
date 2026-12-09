@@ -54,6 +54,11 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     return new Version(major + 1, 0, 0);
   }
 
+  /** TP 08 step 12: deliberate defect for SpotBugs, a String compared with ==. */
+  static boolean sameText(String a, String b) {
+    return a == b;
+  }
+
   @Override
   public int compareTo(Version other) {
     return ORDER.compare(this, other);

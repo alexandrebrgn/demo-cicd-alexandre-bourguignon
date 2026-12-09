@@ -107,5 +107,5 @@ Résultat : `[INFO] All coverage checks have been met.`
 
 8. Seul le catch(NumberFormatException) de parse n'était pas couvert
 
-
+12. Premier pull request : j'ai qu'une seule erreur en 429 sur ubuntu-latest-21
 
