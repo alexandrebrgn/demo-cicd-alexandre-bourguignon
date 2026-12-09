@@ -116,6 +116,6 @@ Maintenant, chaque build fail 1 par 1 avec la même erreur : `[ERROR] Medium: Co
 
 ![img.png](journal-img/img6.png)
 
-
+18. La PR va afficher qu'elle ne peut pas merge car les 4 build ne passent pas, `Require status checks to pass` force le fait que ces rules doivent absolument passer pour pouvoir merge.
 
 
