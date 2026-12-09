@@ -11,6 +11,10 @@ jobs:
   build:
     name: build (${{ matrix.os }}, ${{ matrix.java }})
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      checks: write      # dorny/test-reporter publie son rapport comme un check
+      issues: write      # gh issue create quand main est rouge
     strategy:
       fail-fast: false
       matrix:
@@ -21,6 +25,21 @@ jobs:
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "${{ matrix.java }}", cache: maven}
       - run: mvn -B verify
+      - uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
+        if: always()
+        with:
+          name: Tests (${{ matrix.os }}, JDK ${{ matrix.java }})   # obligatoire, et distinct par job de la matrice
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
+      - if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25' && matrix.os == 'ubuntu-latest'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "CI rouge sur main : run #$RUN_NUMBER" \
+            --body "Le run #$RUN_NUMBER a échoué sur main (commit $GITHUB_SHA). Détails : $RUN_URL"
       - if: matrix.java == '25'
         uses: actions/upload-artifact@v7
         with:
