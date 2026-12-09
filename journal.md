@@ -62,6 +62,50 @@ No files were found with the provided path: target/demo-cicd-*.ja. No artifacts 
 
 ![img2.png](journal-img/img2.png)
 
-### 5 — Le badge
+## Pour aller plus loin
+
+Concurrency fonctionne et le fait d'ajouter un os fait refaire tous les build sur le nouveau OS donc on passe de 2 build à 4 builds et génère en plus 1 nouvel artefact
+
+![img.png](journal-img/img4.png)
+
+___
+
+## TP 08
+
+1. Il y a 3 tests.
+    - 1 : `parse reads MAJOR.MINOR.PATCH`
+      - Préparé : Une version au format sémantique qui n'a pas énormément d'importance (que ce soit 1.4.2 ou 2.1.15)
+      - Executé : des assertEquals
+      - Vérifié : si les versions majeurs, mineure et patch correspondent bien
+    - 2 : `a feature resets the patch`
+      - Préparé : Une version au format sémantique avec un la version mineur incrémentée
+      - Executé : un assertEquals
+      - Vérifié : si on passe de 1.4.2 et 1.5.0
+    - 3 : `versions compare number by number, not as text`
+      - Préparé : -
+      - Executé : un assertTrue
+      - Vérifié : si 1.10.0 est supérieur à 1.9.0
+    - 3 : `versions compare number by number, not as text`
+      - Préparé : -
+      - Executé : un assertThrows
+      - Vérifié : si un Version.parse() de 1.4 renvoie bien une erreur
+
+2.
+
+
+   | Moment  | Tests | Couverture `Version` | Couverture `App` |
+   | ------- | ----- | -------------------- | ---------------- |
+   | étape 2 |4|72%|0%|
+   | étape 6 |8|96%|0%|
+   | étape 8 |9|100%|0%|
+
+
+5. Je vois pas quoi que se soit à simplifier, je ne rassemblerais pas en une fonction pour ensuite l'appeler avec un paramètre (type: minor, major ou check), ça serait un peu moche avec les conditions en plus qui vont s'ajouter.
+
+7. En voyant la ligne de l'étape 6, je vois pas trop le rapport entre la couverture des tests et le fait que ça puisse build, mais vu que les tests se passent bien (~96%), ça devrait passer étant donné que ça buildait déjà avant.
+Résultat : `[INFO] All coverage checks have been met.`
+
+8. Seul le catch(NumberFormatException) de parse n'était pas couvert
+
 
 

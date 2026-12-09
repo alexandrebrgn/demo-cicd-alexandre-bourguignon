@@ -21,6 +21,10 @@
     <jar.version>3.5.1</jar.version>
     <shade.version>3.6.2</shade.version>
     <jacoco.version>0.8.15</jacoco.version>
+    <checkstyle.version>3.6.0</checkstyle.version>
+    <spotbugs.version>4.10.4.1</spotbugs.version>
+    <!-- Minimum instruction coverage of Version, enforced by `jacoco:check` at `verify`. -->
+    <jacoco.minimum>0.80</jacoco.minimum>
     <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
     <log4j.version>2.14.1</log4j.version>
   </properties>
@@ -118,6 +122,67 @@
             <id>report</id>
             <phase>verify</phase>
             <goals><goal>report</goal></goals>
+          </execution>
+          <execution>
+            <id>check</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
+            <configuration>
+              <rules>
+                <rule>
+                  <element>CLASS</element>
+                  <includes>
+                    <include>org.sebsy.cicd.Version</include>
+                  </includes>
+                  <limits>
+                    <limit>
+                      <counter>INSTRUCTION</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>${jacoco.minimum}</minimum>
+                    </limit>
+                  </limits>
+                </rule>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- The team's style rules (checkstyle.xml, five of them). violationSeverity=warning: the
+           rules are declared as warnings, and a warning fails the build like an error. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>${checkstyle.version}</version>
+        <configuration>
+          <configLocation>checkstyle.xml</configLocation>
+          <includeTestSourceDirectory>true</includeTestSourceDirectory>
+          <consoleOutput>true</consoleOutput>
+          <failOnViolation>true</failOnViolation>
+          <violationSeverity>warning</violationSeverity>
+        </configuration>
+        <executions>
+          <execution>
+            <id>checkstyle</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- Bug patterns in the bytecode (String compared with ==, stream never closed...).
+           threshold=Low reports every confidence level, so every finding fails the build. -->
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+        <version>${spotbugs.version}</version>
+        <configuration>
+          <threshold>Low</threshold>
+          <failOnError>true</failOnError>
+        </configuration>
+        <executions>
+          <execution>
+            <id>spotbugs</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
           </execution>
         </executions>
       </plugin>

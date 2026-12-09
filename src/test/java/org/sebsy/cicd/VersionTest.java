@@ -21,11 +21,27 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("a fix only moves the patch")
+  void next_patch_only_moves_the_patch() {
+    Version next = Version.parse("1.4.2").nextPatch();
+
+    assertEquals("1.4.3", next.toString());
+  }
+
+  @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
     Version next = Version.parse("1.4.2").nextMinor();
 
     assertEquals("1.5.0", next.toString());
+  }
+
+  @Test
+  @DisplayName("a major resets the patch and minor")
+  void next_major_resets_minor_and_patch() {
+    Version next = Version.parse("1.4.2").nextMajor();
+
+    assertEquals("2.0.0", next.toString());
   }
 
   @Test
@@ -35,8 +51,36 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("the major decides first, whatever the minor and patch")
+  void compare_checks_major_before_minor_and_patch() {
+    assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
+  }
+
+  @Test
   @DisplayName("a malformed version is rejected, never guessed")
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
+  }
+
+  @Test
+  @DisplayName("three parts that are not all numbers are rejected")
+  void parse_rejects_non_numeric_parts() {
+    assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4.x"));
+  }
+
+  @Test
+  @DisplayName("0.0.0 is a valid version: SemVer only forbids negative numbers")
+  void parse_accepts_0_0_0() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals("0.0.0", version.toString());
+  }
+
+  @Test
+  @DisplayName("a fake wrong verification")
+  void compare_string_with_foublr_equals() {
+    String test = "test";
+
+    assertTrue(test == "test");
   }
 }

@@ -1,5 +1,6 @@
 package org.sebsy.cicd;
 
+import java.util.Comparator;
 import java.util.Objects;
 
 /**
@@ -10,9 +11,16 @@ import java.util.Objects;
  */
 public record Version(int major, int minor, int patch) implements Comparable<Version> {
 
+  /** Number by number, never as text: 1.10.0 comes after 1.9.0. */
+  private static final Comparator<Version> ORDER =
+      Comparator.comparingInt(Version::major)
+          .thenComparingInt(Version::minor)
+          .thenComparingInt(Version::patch);
+
   public Version {
     if (major < 0 || minor < 0 || patch < 0) {
-      throw new IllegalArgumentException("a version number is never negative: " + major + "." + minor + "." + patch);
+      throw new IllegalArgumentException(
+          "a version number is never negative: " + format(major, minor, patch));
     }
   }
 
@@ -21,13 +29,13 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     Objects.requireNonNull(raw, "raw");
     String[] parts = raw.strip().split("\\.");
     if (parts.length != 3) {
-      throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw);
+      throw malformed(raw, null);
     }
     try {
       return new Version(
           Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
     } catch (NumberFormatException e) {
-      throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw, e);
+      throw malformed(raw, e);
     }
   }
 
@@ -41,20 +49,26 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     return new Version(major, minor + 1, 0);
   }
 
-  // TODO (TP 08): nextMajor() — a breaking change resets minor AND patch.
+  /** A breaking change: the major moves, minor and patch go back to zero. */
+  public Version nextMajor() {
+    return new Version(major + 1, 0, 0);
+  }
 
   @Override
   public int compareTo(Version other) {
-    int m = Integer.compare(major, other.major);
-    if (m != 0) {
-      return m;
-    }
-    int n = Integer.compare(minor, other.minor);
-    return n != 0 ? n : Integer.compare(patch, other.patch);
+    return ORDER.compare(this, other);
   }
 
   @Override
   public String toString() {
+    return format(major, minor, patch);
+  }
+
+  private static String format(int major, int minor, int patch) {
     return major + "." + minor + "." + patch;
+  }
+
+  private static IllegalArgumentException malformed(String raw, Throwable cause) {
+    return new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw, cause);
   }
 }
