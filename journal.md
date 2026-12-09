@@ -130,9 +130,9 @@ Maintenant, chaque build fail 1 par 1 avec la même erreur : `[ERROR] Medium: Co
 | taille de `maven:3.9-eclipse-temurin-25`      | 694 MB |
 | contexte avant `.dockerignore` (étape 5)      | 15.16 kB (ancien builder : 3.28 MB) |
 | contexte après `.dockerignore`                | 15.16 kB (ancien builder : 319.5 kB) |
-| premier build en CI (étape 7)                 |    155s    |
-| second build en CI                            |        |
-| visibilité du paquet à sa création (étape 12) |        |
+| premier build en CI (étape 7)                 |155s|
+| second build en CI                            |27s|
+| visibilité du paquet à sa création (étape 12) ||
 
 4. Prédiction : modif de `App.java` -> `COPY src ./src` est la première à ne plus être CACHED, modif de `pom.xml` -> `COPY pom.xml .`, et tout ce qui suit est refait (donc le `go-offline` aussi).
 Résultat : c'est bien ça, le build après modif du pom prend 37 s de plus à cause du `go-offline` qui retélécharge tout.
