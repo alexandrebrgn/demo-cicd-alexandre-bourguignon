@@ -22,7 +22,7 @@
     <shade.version>3.6.2</shade.version>
     <jacoco.version>0.8.15</jacoco.version>
     <checkstyle.version>3.6.0</checkstyle.version>
-    <spotbugs.version>4.10.4.1</spotbugs.version>
+    <spotbugs.version>4.10.5.0</spotbugs.version>
     <!-- Minimum instruction coverage of Version, enforced by `jacoco:check` at `verify`. -->
     <jacoco.minimum>0.80</jacoco.minimum>
     <log4j.version>2.26.1</log4j.version>
