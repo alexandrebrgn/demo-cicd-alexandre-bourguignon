@@ -1,5 +1,0 @@
-# libc (glibc) de l'image de base eclipse-temurin:25-jre-noble, pas de notre code.
-# Pas exploitable chez nous : l'appli ne lit pas OUTPUT_CHARSET et le conteneur ne lance aucun binaire libc avec une entrée externe.
-# Corrigé dans 2.39-0ubuntu8.13 : à retirer dès que l'image de base l'embarque.
-# Ajouté le 2026-12-10 par Alexandre Bourguignon, expire le 2027-01-10.
-CVE-2026-136270 exp:2027-01-10

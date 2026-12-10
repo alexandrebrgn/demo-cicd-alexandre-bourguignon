@@ -191,3 +191,12 @@ Finalement il en restait :(
 ```
 
 Elles viennent toutes du système de l'image de base (`eclipse-temurin:25-jre-noble`, donc Ubuntu Noble) : `libc-bin`, `libc6` et `locales`, pas de notre code ni d'une dépendance Maven.
+
+7. Run echo '### Trivy : image de base (non bloquant)' >> "$GITHUB_STEP_SUMMARY"
+   echo '### Trivy : image de base (non bloquant)' >> "$GITHUB_STEP_SUMMARY"
+   echo '```' >> "$GITHUB_STEP_SUMMARY"
+  cat trivy-os.txt >> "$GITHUB_STEP_SUMMARY"
+  echo '```' >> "$GITHUB_STEP_SUMMARY"
+   shell: /usr/bin/bash -e {0}
+   env:
+   IMAGE: ghcr.io/alexandrebrgn/demo-cicd-alexandre-bourguignon
