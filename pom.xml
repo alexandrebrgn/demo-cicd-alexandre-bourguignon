@@ -23,6 +23,7 @@
     <jacoco.version>0.8.15</jacoco.version>
     <checkstyle.version>3.6.0</checkstyle.version>
     <spotbugs.version>4.10.4.1</spotbugs.version>
+    <cyclonedx.version>2.9.3</cyclonedx.version>
     <!-- Minimum instruction coverage of Version, enforced by `jacoco:check` at `verify`. -->
     <jacoco.minimum>0.80</jacoco.minimum>
     <log4j.version>2.26.1</log4j.version>
@@ -182,6 +183,18 @@
             <id>spotbugs</id>
             <phase>verify</phase>
             <goals><goal>check</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>${cyclonedx.version}</version>
+        <executions>
+          <execution>
+            <id>sbom</id>
+            <phase>package</phase>
+            <goals><goal>makeBom</goal></goals>
           </execution>
         </executions>
       </plugin>
