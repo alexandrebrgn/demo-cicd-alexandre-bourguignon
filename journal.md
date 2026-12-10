@@ -169,3 +169,25 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
 │ org.apache.logging.log4j:log4j-core (app.jar) │ CVE-2021-44228 │ CRITICAL │ fixed  │ 2.14.1            │ 2.15.0, 2.3.1, 2.12.2 │ log4j-core: Remote code execution in Log4j 2.x when logs   │
 ```
 
+5. Je pense effectvement qu'il repassera au vert, car toutes les erreurs relevés concernait ce package.
+Finalement il en restait :(
+
+```bash
+┌──────────┬─────────────────┬──────────┬────────┬───────────────────┬──────────────────┬──────────────────────────────────────────────────────────────┐
+│ Library  │  Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version   │                            Title                             │
+├──────────┼─────────────────┼──────────┼────────┼───────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc-bin │ CVE-2026-136270 │ HIGH     │ fixed  │ 2.39-0ubuntu8.12  │ 2.39-0ubuntu8.13 │ The OUTPUT_CHARSET environment variable is not sanitized and │
+│          │                 │          │        │                   │                  │ is passed ...                                                │
+│          │                 │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-136270                  │
+├──────────┤                 │          │        │                   │                  │                                                              │
+│ libc6    │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+├──────────┤                 │          │        │                   │                  │                                                              │
+│ locales  │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+└──────────┴─────────────────┴──────────┴────────┴───────────────────┴──────────────────┴──────────────────────────────────────────────────────────────┘
+```
+
+Elles viennent toutes du système de l'image de base (`eclipse-temurin:25-jre-noble`, donc Ubuntu Noble) : `libc-bin`, `libc6` et `locales`, pas de notre code ni d'une dépendance Maven.

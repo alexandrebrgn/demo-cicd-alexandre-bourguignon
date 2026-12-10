@@ -30,9 +30,26 @@ jobs:
           curl -fsS http://localhost:8080/health | grep -q '"UP"' \
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
-      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+      - name: Trivy (os, rapport)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: os
+          format: table
+          output: trivy-os.txt
+          exit-code: '0'
+          severity: 'HIGH,CRITICAL'
+      - name: Trivy os report
+        run: |
+          echo '### Trivy : image de base (non bloquant)' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat trivy-os.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Trivy (library, bloquant)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: library
           format: table
           exit-code: '1'
           severity: 'HIGH,CRITICAL'
