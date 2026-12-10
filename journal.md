@@ -153,13 +153,19 @@ Tags : `sha-ab90357` `main`
 
 /health  -> {"status":"UP"}
 /version -> {"version":"0.1.0-SNAPSHOT"}
+
+
 ## TP 10
 
 1.
 
 ```bash
-a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8	refs/tags/v0.36.0
 ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
 ```
 
-C'est la ligne avec `^{}` qui désigne le commit : `ed142fd…`. L'autre (`a9c7b0f…`) c'est l'objet tag annoté lui-même, pas le commit.
+2. La plus grave : Log4Shell
+
+```bash
+│ org.apache.logging.log4j:log4j-core (app.jar) │ CVE-2021-44228 │ CRITICAL │ fixed  │ 2.14.1            │ 2.15.0, 2.3.1, 2.12.2 │ log4j-core: Remote code execution in Log4j 2.x when logs   │
+```
+
