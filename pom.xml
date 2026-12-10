@@ -20,7 +20,7 @@
     <surefire.version>3.6.0</surefire.version>
     <jar.version>3.5.1</jar.version>
     <shade.version>3.6.2</shade.version>
-    <jacoco.version>0.8.15</jacoco.version>
+    <jacoco.version>0.8.16</jacoco.version>
     <checkstyle.version>3.6.0</checkstyle.version>
     <spotbugs.version>4.10.5.0</spotbugs.version>
     <!-- Minimum instruction coverage of Version, enforced by `jacoco:check` at `verify`. -->
