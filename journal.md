@@ -118,6 +118,8 @@ Maintenant, chaque build fail 1 par 1 avec la même erreur : `[ERROR] Medium: Co
 
 18. La PR va afficher qu'elle ne peut pas merge car les 4 build ne passent pas, `Require status checks to pass` force le fait que ces rules doivent absolument passer pour pouvoir merge.
 
+___
+
 ## TP 09
 
 2. Docker réponds bien UP
@@ -154,6 +156,7 @@ Tags : `sha-ab90357` `main`
 /health  -> {"status":"UP"}
 /version -> {"version":"0.1.0-SNAPSHOT"}
 
+___
 
 ## TP 10
 
