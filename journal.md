@@ -200,3 +200,8 @@ Elles viennent toutes du système de l'image de base (`eclipse-temurin:25-jre-no
    shell: /usr/bin/bash -e {0}
    env:
    IMAGE: ghcr.io/alexandrebrgn/demo-cicd-alexandre-bourguignon
+
+9.
+
+![img.png](journal-img/img8.png)
+
