@@ -25,8 +25,7 @@
     <spotbugs.version>4.10.4.1</spotbugs.version>
     <!-- Minimum instruction coverage of Version, enforced by `jacoco:check` at `verify`. -->
     <jacoco.minimum>0.80</jacoco.minimum>
-    <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
-    <log4j.version>2.14.1</log4j.version>
+    <log4j.version>2.26.1</log4j.version>
   </properties>
 
   <dependencies>

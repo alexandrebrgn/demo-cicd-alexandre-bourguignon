@@ -132,7 +132,7 @@ Maintenant, chaque build fail 1 par 1 avec la même erreur : `[ERROR] Medium: Co
 | contexte après `.dockerignore`                | 15.16 kB (ancien builder : 319.5 kB) |
 | premier build en CI (étape 7)                 | 155s |
 | second build en CI                            | 27s |
-| visibilité du paquet à sa création (étape 12) |        |
+| visibilité du paquet à sa création (étape 12) | public |
 
 4. Prédiction : modif de `App.java` -> `COPY src ./src` est la première à ne plus être CACHED, modif de `pom.xml` -> `COPY pom.xml .`, et tout ce qui suit est refait (donc le `go-offline` aussi).
 Résultat : c'est bien ça, le build après modif du pom prend 37 s de plus à cause du `go-offline` qui retélécharge tout.
@@ -144,3 +144,59 @@ curl: (22) The requested URL returned error: 503
 Error: /health KO
 Error: Process completed with exit code 1.
 ```
+
+11.
+
+Tags : `sha-ab90357` `main`
+
+12.
+
+/health  -> {"status":"UP"}
+/version -> {"version":"0.1.0-SNAPSHOT"}
+
+
+## TP 10
+
+1.
+
+```bash
+ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
+```
+
+2. La plus grave : Log4Shell
+
+```bash
+│ org.apache.logging.log4j:log4j-core (app.jar) │ CVE-2021-44228 │ CRITICAL │ fixed  │ 2.14.1            │ 2.15.0, 2.3.1, 2.12.2 │ log4j-core: Remote code execution in Log4j 2.x when logs   │
+```
+
+5. Je pense effectvement qu'il repassera au vert, car toutes les erreurs relevés concernait ce package.
+Finalement il en restait :(
+
+```bash
+┌──────────┬─────────────────┬──────────┬────────┬───────────────────┬──────────────────┬──────────────────────────────────────────────────────────────┐
+│ Library  │  Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version   │                            Title                             │
+├──────────┼─────────────────┼──────────┼────────┼───────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc-bin │ CVE-2026-136270 │ HIGH     │ fixed  │ 2.39-0ubuntu8.12  │ 2.39-0ubuntu8.13 │ The OUTPUT_CHARSET environment variable is not sanitized and │
+│          │                 │          │        │                   │                  │ is passed ...                                                │
+│          │                 │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-136270                  │
+├──────────┤                 │          │        │                   │                  │                                                              │
+│ libc6    │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+├──────────┤                 │          │        │                   │                  │                                                              │
+│ locales  │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+└──────────┴─────────────────┴──────────┴────────┴───────────────────┴──────────────────┴──────────────────────────────────────────────────────────────┘
+```
+
+Elles viennent toutes du système de l'image de base (`eclipse-temurin:25-jre-noble`, donc Ubuntu Noble) : `libc-bin`, `libc6` et `locales`, pas de notre code ni d'une dépendance Maven.
+
+7. Run echo '### Trivy : image de base (non bloquant)' >> "$GITHUB_STEP_SUMMARY"
+   echo '### Trivy : image de base (non bloquant)' >> "$GITHUB_STEP_SUMMARY"
+   echo '```' >> "$GITHUB_STEP_SUMMARY"
+  cat trivy-os.txt >> "$GITHUB_STEP_SUMMARY"
+  echo '```' >> "$GITHUB_STEP_SUMMARY"
+   shell: /usr/bin/bash -e {0}
+   env:
+   IMAGE: ghcr.io/alexandrebrgn/demo-cicd-alexandre-bourguignon
