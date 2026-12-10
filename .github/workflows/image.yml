@@ -30,6 +30,12 @@ jobs:
           curl -fsS http://localhost:8080/health | grep -q '"UP"' \
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          format: table
+          exit-code: '0'
+          severity: 'HIGH,CRITICAL'
       - id: meta
         uses: docker/metadata-action@v6
         with:
