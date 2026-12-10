@@ -118,4 +118,29 @@ Maintenant, chaque build fail 1 par 1 avec la même erreur : `[ERROR] Medium: Co
 
 18. La PR va afficher qu'elle ne peut pas merge car les 4 build ne passent pas, `Require status checks to pass` force le fait que ces rules doivent absolument passer pour pouvoir merge.
 
+## TP 09
 
+2. Docker réponds bien UP
+
+3.
+
+| Mesure                                        | Valeur |
+| --------------------------------------------- | ------ |
+| taille de `demo-cicd:local` (étape 3)         | 443 MB |
+| taille de `maven:3.9-eclipse-temurin-25`      | 694 MB |
+| contexte avant `.dockerignore` (étape 5)      | 15.16 kB (ancien builder : 3.28 MB) |
+| contexte après `.dockerignore`                | 15.16 kB (ancien builder : 319.5 kB) |
+| premier build en CI (étape 7)                 | 155s |
+| second build en CI                            | 27s |
+| visibilité du paquet à sa création (étape 12) |        |
+
+4. Prédiction : modif de `App.java` -> `COPY src ./src` est la première à ne plus être CACHED, modif de `pom.xml` -> `COPY pom.xml .`, et tout ce qui suit est refait (donc le `go-offline` aussi).
+Résultat : c'est bien ça, le build après modif du pom prend 37 s de plus à cause du `go-offline` qui retélécharge tout.
+
+9. Erreur Dockerfile smoketest
+
+```bash
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+```
