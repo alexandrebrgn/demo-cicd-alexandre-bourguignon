@@ -130,77 +130,17 @@ Maintenant, chaque build fail 1 par 1 avec la même erreur : `[ERROR] Medium: Co
 | taille de `maven:3.9-eclipse-temurin-25`      | 694 MB |
 | contexte avant `.dockerignore` (étape 5)      | 15.16 kB (ancien builder : 3.28 MB) |
 | contexte après `.dockerignore`                | 15.16 kB (ancien builder : 319.5 kB) |
-| premier build en CI (étape 7)                 |    155s    |
-| second build en CI                            |        |
-| visibilité du paquet à sa création (étape 12) |        |
-
-4. Prédiction : modif de `App.java` -> `COPY src ./src` est la première à ne plus être CACHED, modif de `pom.xml` -> `COPY pom.xml .`, et tout ce qui suit est refait (donc le `go-offline` aussi).
-Résultat : c'est bien ça, le build après modif du pom prend 37 s de plus à cause du `go-offline` qui retélécharge tout.
-## TP 09
-
-2. Docker réponds bien UP
-
-3.
-
-| Mesure                                        | Valeur |
-| --------------------------------------------- | ------ |
-| taille de `demo-cicd:local` (étape 3)         | 443 MB |
-| taille de `maven:3.9-eclipse-temurin-25`      | 694 MB |
-| contexte avant `.dockerignore` (étape 5)      | 15.16 kB (ancien builder : 3.28 MB) |
-| contexte après `.dockerignore`                | 15.16 kB (ancien builder : 319.5 kB) |
-| premier build en CI (étape 7)                 |        |
-| second build en CI                            |        |
+| premier build en CI (étape 7)                 | 155s |
+| second build en CI                            | 27s |
 | visibilité du paquet à sa création (étape 12) |        |
 
 4. Prédiction : modif de `App.java` -> `COPY src ./src` est la première à ne plus être CACHED, modif de `pom.xml` -> `COPY pom.xml .`, et tout ce qui suit est refait (donc le `go-offline` aussi).
 Résultat : c'est bien ça, le build après modif du pom prend 37 s de plus à cause du `go-offline` qui retélécharge tout.
 
-Modif de `App.java` :
-```bash
-#8 [build 2/6] WORKDIR /build
-#8 CACHED
-#9 [build 3/6] COPY pom.xml .
-#9 CACHED
-#10 [build 4/6] RUN mvn -B dependency:go-offline
-#10 CACHED
-#11 [build 5/6] COPY src ./src
-#12 [build 6/6] RUN mvn -B clean package -DskipTests
-```
+9. Erreur Dockerfile smoketest
 
-Modif de `pom.xml` :
 ```bash
-#8 [build 2/6] WORKDIR /build
-#8 CACHED
-#9 [build 3/6] COPY pom.xml .
-#10 [build 4/6] RUN mvn -B dependency:go-offline
-#11 [build 5/6] COPY src ./src
-#12 [build 6/6] RUN mvn -B clean package -DskipTests
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
 ```
-
-5. Avec BuildKit le contexte ne bouge pas (15.16 kB avant et après) : il n'envoie que ce que les `COPY` utilisent, donc `pom.xml` et `src`.
-Avec l'ancien builder (`DOCKER_BUILDKIT=0`), qui envoie tout le dossier, on passe de 3.28 MB à 319.5 kB grâce au `.dockerignore`.
-test
-Modif de `App.java` :
-```bash
-#8 [build 2/6] WORKDIR /build
-#8 CACHED
-#9 [build 3/6] COPY pom.xml .
-#9 CACHED
-#10 [build 4/6] RUN mvn -B dependency:go-offline
-#10 CACHED
-#11 [build 5/6] COPY src ./src
-#12 [build 6/6] RUN mvn -B clean package -DskipTests
-```
-
-Modif de `pom.xml` :
-```bash
-#8 [build 2/6] WORKDIR /build
-#8 CACHED
-#9 [build 3/6] COPY pom.xml .
-#10 [build 4/6] RUN mvn -B dependency:go-offline
-#11 [build 5/6] COPY src ./src
-#12 [build 6/6] RUN mvn -B clean package -DskipTests
-```
-
-5. Avec BuildKit le contexte ne bouge pas (15.16 kB avant et après) : il n'envoie que ce que les `COPY` utilisent, donc `pom.xml` et `src`.
-Avec l'ancien builder (`DOCKER_BUILDKIT=0`), qui envoie tout le dossier, on passe de 3.28 MB à 319.5 kB grâce au `.dockerignore`.
